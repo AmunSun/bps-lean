@@ -1,0 +1,11 @@
+/.lake/
+/build/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+__pycache__/
+.DS_Store
+Thumbs.db
+/.vscode/
+/.idea/
