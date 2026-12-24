@@ -9,7 +9,7 @@ certified warm bound. Costs use the length of the cached oracle transcript.
 
 ## What is verified
 
-References follow the 47-page manuscript. See the [proof map](docs/proof-map.md)
+See the [proof map](docs/proof-map.md)
 for the hypotheses, proof dependencies and differences from the paper.
 Its [elliptic estimates](docs/proof-map.md#second-order-estimates-on-compact-tests)
 section explains how Lean uses the Bochner identity on compact tests to

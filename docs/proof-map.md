@@ -1,6 +1,6 @@
 # Proof map
 
-This map follows the 47-page manuscript of Qixuan Sun,
+Theorem and equation numbers refer to Qixuan Sun's
 *High-Accuracy Sampling by Smoothing and Terminal Rejection*.
 Names omit the prefix `BPS.`. Older results are grouped at the end.
 

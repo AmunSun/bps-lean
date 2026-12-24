@@ -6,3 +6,8 @@ authors:
   - family-names: Sun
     given-names: Qixuan
 license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-24
+repository-code: "https://github.com/AmunSun/bps-lean"
+url: "https://github.com/AmunSun/bps-lean/releases/tag/v0.1.0"
+commit: "da24f94688ed6fa21afa1b1eadbacf1f0b3e7500"
