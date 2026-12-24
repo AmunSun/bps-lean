@@ -32,7 +32,7 @@ theorem path {s z q k u t : ℝ} (h : z ≤ k*q*u)
   have hm := Envelope.structured_sandwich s t z _ _ _ h h1 h2
   convert hm using 2 <;> ring_nf
 
-/-- G.10. Denominator estimate for d ≥ 16. -/
+/-- Appendix G, Step 1. Denominator estimate for d ≥ 16. -/
 theorem face {d : ℝ} (hd : 16 ≤ d) :
     1/3 < exp (-(1/2) - 2/√(d-1)) := by
   have h : (3.8:ℝ) ≤ √(d-1) := by
@@ -50,7 +50,7 @@ theorem face {d : ℝ} (hd : 16 ≤ d) :
   rw [← neg_add', exp_neg, ← one_div]
   exact one_div_lt_one_div_of_lt (exp_pos _) he'
 
-/-- Integrated rate in C.5 from the compensated drift and two endpoint bounds. -/
+/-- Integrated rate in §E.8 from the compensated drift and two endpoint bounds. -/
 theorem integrated {B Q T R : ℝ} (hb : 0 ≤ B) (ht : 0 ≤ T)
     (hc : R^2 ≤ T*Q) (hd : 2*Q ≤ 3*B*T) :
     R ≤ 2*T*√B := by
@@ -60,7 +60,7 @@ theorem integrated {B Q T R : ℝ} (hb : 0 ≤ B) (ht : 0 ≤ T)
   exact le_of_sq_le_sq h (by positivity)
 
 /-- Γ bounds the total load per unit time; J bounds Γ / √(βd).
-    Explicit constant version of the last step in C.3. -/
+    Explicit constant version of the last cost conversion. -/
 theorem queries {d β a L G J T Γ N c C p : ℝ}
     (hd : 1 ≤ d) (ha : 0 < a) (hb : a ≤ β)
     (hl : 1 ≤ L) (hg : 0 ≤ G) (hj : 0 ≤ J)

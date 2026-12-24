@@ -52,7 +52,7 @@ theorem mul (c : ℝ) (F : List ℝ → ℝ) (ts : List ℝ) :
   | nil => rfl
   | cons t ts ih => simp only [signs, ih, mul_add]
 
-/-- E.1(b). Pair the two signs of one coordinate at a time.
+/-- Theorem 5.1(b). Pair the two signs of one coordinate at a time.
     L records the positive or zero prefix. The smoothness input is only used
     at coordinate midpoints and applies to nonseparable potentials. -/
 theorem barrier (U : List ℝ → ℝ) (a b : ℝ)

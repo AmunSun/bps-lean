@@ -11,10 +11,10 @@ public section
 namespace BPS.Clock
 open Real
 
-noncomputable def time (s b E : ℝ) :=
+@[expose] noncomputable def time (s b E : ℝ) :=
   if 0 ≤ s then 2*E/(s+√(s^2+2*b*E)) else -s/b+√(2*E/b)
 
-/-- C.9 for the nonzero-speed case. The zero-speed clock never rings. -/
+/-- Algorithm 1: inversion for the nonzero-speed case. The zero-speed clock never rings. -/
 theorem inverse {s b E : ℝ} (hb : 0 < b) (he : 0 < E) :
     0 < time s b E ∧
     ((max (s+b*time s b E) 0)^2 - (max s 0)^2)/(2*b) = E := by

@@ -11,7 +11,7 @@ namespace BPS.Transfer
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- D.2: second Rényi moments in density coordinates, with
+/-- Second Rényi moments in density coordinates, with
     r = dρ/dπ and w = dπ/dμ (μ is the proposal). -/
 theorem renyi_two {ρ : Measure Ω} {r w : Ω → ℝ} {C Δ : ℝ}
     (hc : 0 < C) (hr : ∀ x, 0 ≤ r x) (hw : ∀ x, w x ≤ C)
@@ -24,7 +24,7 @@ theorem renyi_two {ρ : Measure Ω} {r w : Ω → ℝ} {C Δ : ℝ}
   have hm := log_le_log hpos (h.trans (mul_le_mul_of_nonneg_left hstart hc.le))
   rwa [log_mul hc.ne' (exp_pos Δ).ne', log_exp, add_comm] at hm
 
-/-- D.2(i,ii): the common reduction from a one-trial guarantee to a
+/-- The common reduction from a one-trial guarantee to a
     target event bound and an expected cost. The external sampler supplies
     the TV estimate and Q. First-success probabilities give the series. -/
 theorem through_acceptance {μ ν target : Measure Ω}

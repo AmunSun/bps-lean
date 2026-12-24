@@ -47,7 +47,7 @@ theorem exp_small : exp (1/8) < 1.1332 := by
   exact h.not_ge (pow_le_pow_left₀ (by norm_num) hc 8)
 
 /-- √(2π) Φ(b), written as a half-Gaussian integral and a short interval. -/
-noncomputable def scaledCDF (b : ℝ) :=
+@[expose] noncomputable def scaledCDF (b : ℝ) :=
   √(π/2) + ∫ x in Ioc (0:ℝ) b, exp (-(x^2)/2)
 
 theorem scaledCDF_bound {b : ℝ} (h : 0 ≤ b) : scaledCDF b ≤ 1.254 + b := by

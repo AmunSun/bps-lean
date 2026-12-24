@@ -9,7 +9,7 @@ public section
 open Real
 namespace BPS.Scales
 
-/-- H.1(a), proximal branch. A zero modulus means that block is retained:
+/-- Proposal scales, proximal branch. A zero modulus means that block is retained:
     its theoretical contribution is zero, not an actual call at scale zero. -/
 theorem allocation {A L : ℝ} (hA : 0 ≤ A) (hL : 0 ≤ L) (hs : 0 < A+L) :
     let θ := A/(A+L)
@@ -28,14 +28,14 @@ theorem allocation {A L : ℝ} (hA : 0 ≤ A) (hL : 0 ≤ L) (hs : 0 < A+L) :
   rw [term A, term L]
   ring
 
-/-- H.1(a), equality case and minimality within the two Moreau bounds. -/
+/-- Proposal scales, equality case and minimality within the two Moreau bounds. -/
 theorem optimal {A L θ : ℝ} (ht : 0 < θ) (hu : θ < 1) :
     (A+L)^2/2 ≤ A^2/(2*θ)+L^2/(2*(1-θ)) := by
   have h : 0 < 1-θ := by linarith
   field_simp
   nlinarith [sq_nonneg (A-(A+L)*θ)]
 
-/-- H.1(a). The bounded-perturbation premise follows from both block gaps. -/
+/-- The bounded-perturbation premise follows from both block gaps. -/
 theorem bounded_gap {f g fe ge θ : ℝ} (hf : f-fe ∈ Set.Icc (0:ℝ) θ)
     (hg : g-ge ∈ Set.Icc (0:ℝ) (1-θ)) :
     0 ≤ (f+g)-(fe+ge) ∧ (f+g)-(fe+ge) ≤ 1 ∧
@@ -47,7 +47,7 @@ theorem bounded_gap {f g fe ge θ : ℝ} (hf : f-fe ∈ Set.Icc (0:ℝ) θ)
   · linarith
   exact ⟨by linarith, by linarith, by linarith⟩
 
-/-- H.1(b). On the domain, Vη ≤ V+1. Off it the weight is defined to be zero. -/
+/-- On the domain, Vη ≤ V+1. Off it the weight is defined to be zero. -/
 theorem shifted_weight {V U : ℝ} (h : U ≤ V+1) :
     let p := exp (-1)*exp (-(V-U))
     0 < p ∧ p ≤ 1 ∧ p * exp (-U) = exp (-1)*exp (-V) := by
@@ -57,7 +57,7 @@ theorem shifted_weight {V U : ℝ} (h : U ≤ V+1) :
     linarith
   · rw [mul_assoc, ← exp_add, show -(V-U) + -U = -V by ring]
 
-/-- (H.1) after the residual mass comparison. -/
+/-- Weight bound after the residual mass comparison. -/
 theorem shifted_acceptance {Z S U Δ : ℝ} (hu : 0 < U)
     (hs : S ≤ Z) (hr : U ≤ 2*exp Δ*S) :
     1/(2*exp (1+Δ)) ≤ Z/(exp 1*U) := by

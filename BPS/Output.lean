@@ -57,7 +57,7 @@ theorem warm {ρ : Measure Ω} {r w : Ω → ℝ} {C M : ℝ}
   rw [integral_const_mul] at h
   linarith [mul_le_mul_of_nonneg_left hb hc]
 
-/-- C.6 and A.3 combined. B = Aᵣ√Mη and k = r√a.
+/-- Legacy horizon with Proposition A.3. B = Aᵣ√Mη and k = r√a.
 The finite-time L² bound is supplied by the dynamics. -/
 theorem one_draw {ψ p : Ω → ℝ} {B k T C ε : ℝ}
     (hk : 0 < k) (hc : 0 < C) (hB : 0 ≤ B) (he : 0 < ε) (he' : ε ≤ 1/2)

@@ -13,7 +13,7 @@ namespace BPS.Centered
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 omit [IsProbabilityMeasure μ] in
-/-- (C.11) for any measurable event indicator I. The inputs a, u are ν(p), π(A). -/
+/-- §E.6: centered identity for any measurable event indicator I. The inputs a, u are ν(p), π(A). -/
 theorem second_moment {p I : Ω → ℝ} {a u ξ : ℝ}
     (hp : ∀ x, 0 ≤ p x ∧ p x ≤ 1) (hi : ∀ x, I x ^ 2 = I x)
     (h1 : Integrable p μ) (h2 : Integrable (fun x => p x * I x) μ)
@@ -35,7 +35,7 @@ theorem second_moment {p I : Ω → ℝ} {a u ξ : ℝ}
   linarith only [hb, mul_nonneg h0 (sq_nonneg (u-1/2))]
 
 /-- Young's inequality applied to the centered test. Z = p (I-u-ξ).
-    The same argument accepts either variance estimate in Proposition C.4. -/
+    The same argument accepts either variance estimate in Proposition E.6. -/
 theorem signed {ψ Z : Ω → ℝ} {a ξ V : ℝ} (ha : 0 < a) (hV : 0 < V) (he : 0 < ξ)
     (hψ : Integrable ψ μ) (hZ : Integrable Z μ)
     (hi : Integrable (fun x => ψ x^2) μ) (hj : Integrable (fun x => Z x^2) μ)
@@ -61,7 +61,7 @@ theorem signed {ψ Z : Ω → ℝ} {a ξ V : ℝ} (ha : 0 < a) (hV : 0 < V) (he 
   linarith only [h, mul_le_mul_of_nonneg_left hv (sq_nonneg ξ),
     mul_le_mul_of_nonneg_left hL (show 0 ≤ a^2*V by positivity)]
 
-/-- (C.14), squared. V can be the minimum of the two certified bounds. -/
+/-- §E.6: squared acceptance margin. V can be the minimum of the two certified bounds. -/
 theorem acceptance {e t B V : ℝ} (he : e^2 ≤ 1/4) (hb : 1 ≤ B)
     (hv : B/4 + e^2*(B-1) ≤ V) (ht : t^2*V ≤ e^2*(B-1)) :
     t^2 ≤ 1/2 ∧ 0 < 1+t := by

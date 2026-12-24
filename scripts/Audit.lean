@@ -26,9 +26,16 @@ run_cmd do
         names := names.push info.name.toString
   let file ← IO.FS.readFile "docs/theorems.txt"
   let expected := file.splitOn "\n" |>.map (·.trimAscii.toString) |>.filter (· != "")
+  -- Field projections and generated equations are audited, but are not paper lemmas.
+  let other ← IO.FS.readFile "docs/generated.txt"
+  let generated := other.splitOn "\n" |>.map (·.trimAscii.toString) |>.filter (· != "")
+  -- Multiple import branches can emit the same generated equational lemma.
+  -- Compare the whole multiset of records, including multiplicities.
   let actual := names.qsort (· < ·)
-  if actual.isEmpty || actual.toList != expected then
-    let missing := expected.filter fun n => !actual.contains n
-    let added := actual.filter fun n => !expected.contains n
-    throwError "Check docs/theorems.txt (sorted, unique). Missing: {missing}; new: {added}"
-  logInfo m!"Passed: {actual.size} named theorems; checked axiom dependencies of {count} declarations."
+  let allNames := (expected ++ generated).mergeSort
+  if expected.isEmpty || expected != expected.mergeSort || generated != generated.mergeSort ||
+      actual.toList != allNames then
+    let missing := allNames.diff actual.toList
+    let added := actual.toList.diff allNames
+    throwError "Check docs/theorems.txt and docs/generated.txt (sorted, counting generated copies). Missing: {missing}; new: {added}"
+  logInfo m!"Passed: {expected.length} named theorems + {generated.length} generated; checked axiom dependencies of {count} declarations."

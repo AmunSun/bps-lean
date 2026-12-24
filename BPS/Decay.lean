@@ -36,7 +36,7 @@ theorem dissipation_to_decay {H D : ℝ → ℝ} {k T : ℝ}
   rw [exp_neg, ← div_eq_mul_inv, le_div_iff₀ (exp_pos _)]
   simpa [f] using hh
 
-/-- G.4. Dimensionless time. The right-hand side of (G.5) is the analytic input. -/
+/-- §E.4. Dimensionless time. The differential estimate is the analytic input. -/
 theorem parity {H D : ℝ → ℝ} {r y A K T M P : ℝ}
     (hr : 0 < r) (hy : 2*r < y) (ht : 0 ≤ T)
     (hrate : r*(K^2+y+A^2/y) ≤ 1)

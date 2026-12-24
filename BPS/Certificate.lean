@@ -10,7 +10,7 @@ public section
 open MeasureTheory Set Real
 namespace BPS.Certificate
 
-/-- Conditional version of Theorem 2.1 via (C.6). Time in the
+/-- Legacy conditional certificate with the longer horizon. Time in the
     dissipation hypothesis is measured in units of 1/√a.
     μ = ideal proposal, ν = terminal law. N is the one-trial cost.
     Γ bounds the mean load per unit time over a covering horizon T₀ ≥ T.
